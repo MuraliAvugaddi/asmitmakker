@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Asmit Makkar · Jewels Speak — Bespoke Bridal &amp; Heirloom Jewellery Studio</title>
+  <meta name="description" content="Asmit Makkar – Jewels Speak is a bespoke jewellery design studio for bridal trousseau styling, heirloom revamping and curated silver &amp; fine gemstone pieces. Book a private consultation.">
+  <meta name="theme-color" content="#701217">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Asmit Makkar · Jewels Speak">
+  <meta property="og:description" content="Jewels that tell your story. Bespoke bridal &amp; heirloom jewellery, designed with you.">
+  <meta property="og:image" content="assets/assets/images/hero-bride.jpg">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Asmit Makkar">
+
+  <style>
+    html, body { margin: 0; background: #FDFBF7; }
+    #splash {
+      position: fixed; inset: 0; z-index: 9999; background: #FDFBF7;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      transition: opacity .7s cubic-bezier(.2,.7,.2,1), visibility .7s;
+    }
+    #splash img { width: 180px; opacity: 0; animation: up 1s .1s cubic-bezier(.2,.7,.2,1) forwards; }
+    #splash .line { width: 120px; height: 1px; background: rgba(112,18,23,.16); position: relative; overflow: hidden; }
+    #splash .line::after { content: ""; position: absolute; inset: 0; background: #D4AF37; animation: load 1.6s cubic-bezier(.2,.7,.2,1) infinite; }
+    #splash.done { opacity: 0; visibility: hidden; }
+    @keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes load { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  </style>
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <img src="splash-logo.png" alt="">
+    <span class="line"></span>
+  </div>
+
+  <noscript>
+    <h1>Asmit Makkar · Jewels Speak</h1>
+    <p>Bespoke jewellery design studio — bridal trousseau styling, heirloom revamping &amp; redesign,
+      and curated silver &amp; fine gemstones. Please enable JavaScript to view this website.</p>
+  </noscript>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (!s) return;
+      s.classList.add('done');
+      setTimeout(function () { s.remove(); }, 800);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
